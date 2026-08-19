@@ -1,0 +1,118 @@
+GET http://localhost:3000
+
+### SEND FETCH SONGS REQUEST
+GET http://localhost:3000/songs/
+
+### Find SONGS REQUEST
+GET http://localhost:3000/songs/1
+
+### Create New SONGS REQUEST
+POST http://localhost:3000/songs
+Content-Type: application/json
+Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IkFsaTFAZ21haWwuY29tIiwidXNlcklkIjo2LCJhcnRpc3RJZCI6MSwiaWF0IjoxNzg3MTI0NDY5LCJleHAiOjE3ODcyMTA4Njl9.rbLiwvOVe5KNxB5wUzcPX_TtkWW1bHFeSwal7vWS-m0
+
+{
+    "title": "You for me",
+ "artists": [1],
+ "releasedDate" : "2022-08-29",
+ "duration" :"02:34",
+ "lyrics": "by, you're my adrenaline. Brought out this other side of me You don't even know Controlling my whole anatomy, oh Fingers are holding you right at the edge You're slipping out of my hands Keeping my secrets all up in my head I'm scared that you won't want me back, oh I dance to every song like it's about ya I drink 'til I kiss someone who looks like ya I wish that I was honest when I had you I shoulda told you that I wanted you for me I dance to every song like it's about ya I drink 'til I kiss someone who looks like ya"
+}
+
+### Update SONGS REQUEST
+PUT http://localhost:3000/songs/1
+
+### Update SONGS REQUEST
+DELETE http://localhost:3000/songs/1
+
+
+### Create new playlist
+POST http://localhost:3000/playlists
+Content-Type: application/json
+
+{
+    "name": "Feel Good Now",
+    "songs": [
+        2
+    ],
+    "user": 1
+} 
+
+### Signup 
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+"firstName": "john",
+"lastName": "doe",
+"email": "john1@gmail.com",
+"password": "123456"
+}
+
+###john1 api key : e985ae79-20df-4e2f-ac7c-30202e46d155
+
+### Signup Artist
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+"firstName": "Ali",
+"lastName": "oven",
+"email": "Ali1@gmail.com",
+"password": "123456"
+}
+
+
+### Login User
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+"email": "john@gmail.com",
+"password": "123456"
+}
+
+
+### Login Artist
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+"email": "Ali1@gmail.com",
+"password": "123456"
+}
+
+
+### accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG5AZ21haWwuY29tIiwic3ViIjo0LCJpYXQiOjE3ODY5NjYzNDQsImV4cCI6MTc4NzA1Mjc0NH0.sJe4a6O4MPpVupVY0rQCS1cnRD-r3CK1MbsxNrEiVXE
+### artistToken temp: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hcnRpbkBnbWFpbC5jb20iLCJ1c2VySWQiOjUsImFydGlzdElkIjoxLCJpYXQiOjE3ODcwMzE5MTEsImV4cCI6MTc4NzExODMxMX0.KfgQH4-p9sprfYgZJ2RuJAKH2syAYJtgbXdl_l40LBY
+
+### Profile
+GET http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IkFsaTFAZ21haWwuY29tIiwidXNlcklkIjo2LCJpYXQiOjE3ODcxMjI5NDcsImV4cCI6MTc4NzIwOTM0N30.qt_l4FGqo4W3J_Tl_QBjL7ko_szq-W_9nNRyPkBETzk
+
+### Enable 2FA
+POST http://localhost:3000/auth/enable-2fa
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hcnRpbkBnbWFpbC5jb20iLCJ1c2VySWQiOjUsImFydGlzdElkIjoxLCJpYXQiOjE3ODcwMzE5MTEsImV4cCI6MTc4NzExODMxMX0.KfgQH4-p9sprfYgZJ2RuJAKH2syAYJtgbXdl_l40LBY
+
+
+### Disable 2FA
+GET http://localhost:3000/auth/disable-2fa
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hcnRpbkBnbWFpbC5jb20iLCJ1c2VySWQiOjUsImFydGlzdElkIjoxLCJpYXQiOjE3ODcwMzE5MTEsImV4cCI6MTc4NzExODMxMX0.KfgQH4-p9sprfYgZJ2RuJAKH2syAYJtgbXdl_l40LBY
+
+
+### Validate 2FA Token
+POST http://localhost:3000/auth/validate-2fa
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hcnRpbkBnbWFpbC5jb20iLCJ1c2VySWQiOjUsImFydGlzdElkIjoxLCJpYXQiOjE3ODcwMzE5MTEsImV4cCI6MTc4NzExODMxMX0.KfgQH4-p9sprfYgZJ2RuJAKH2syAYJtgbXdl_l40LBY
+Content-Type: application/json
+
+{
+"token": "990404"
+}
+
+### Profile
+GET http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG5AZ21haWwuY29tIiwidXNlcklkIjoxLCJpYXQiOjE3ODcxMjg3NzUsImV4cCI6MTc4NzIxNTE3NX0.KGEelLsik2IvTntYYGIoKDJM8auGxFAZxpJds88n6u8
+
+
+### TEST ENV VARIABLES
+GET http://localhost:3000/auth/test
